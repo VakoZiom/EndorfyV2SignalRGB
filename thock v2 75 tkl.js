@@ -15,10 +15,7 @@ export function DeviceType() { return "keyboard"; }
 export function ImageUrl() { return ""; }
 
 export function Validate(endpoint) {
-	// Logujemy wszystkie endpointy tego urządzenia w konsoli SignalRGB (Settings -> Console)
 	device.log(`Endpoint check: interface=${endpoint.interface}, usage_page=0x${endpoint.usage_page.toString(16)}, usage=0x${endpoint.usage.toString(16)}`);
-
-	// W V1 sterowanie szło po interface 1 i vendor usage_page >= 0xFF00
 	return endpoint.interface === 1 && endpoint.usage_page >= 0xFF00;
 }
 
@@ -45,8 +42,6 @@ const CHUNK = 48;
 const FRAME_MS = 50;
 const PACKET_PAUSE_MS = 2;
 const KEEPALIVE_MS = 300;
-
-// 82-key ANSI 75% layout (Esc, F1-F12, PrtSc + Ins/Del/PgUp/PgDn column)
 const vKeyNames = [
 	"Esc", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "Print Screen",
 	"`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "Backspace", "Insert",
@@ -56,7 +51,6 @@ const vKeyNames = [
 	"Left Ctrl", "Left Win", "Left Alt", "Space", "Right Alt", "Fn", "Right Ctrl", "Left Arrow", "Down Arrow", "Right Arrow",
 ];
 
-// Indeksy matrycy EVision (kolumna * 8 + wiersz) dopasowane do 75%
 const vKeys = [
 	0,     8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96,      104,
 	1,  9, 17, 25, 33, 41, 49, 57, 65, 73, 81, 89, 97, 105,    112,
